@@ -1,0 +1,11 @@
+[Unit]
+Description=Collecte periodique TP2
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=tp2-collecte.service
+
+[Install]
+WantedBy=timers.target

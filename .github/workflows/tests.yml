@@ -1,0 +1,11 @@
+name: Tests Bash
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  supervision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exécuter les tests sans privilèges
+        run: bash supervision/tests/run-tests.sh

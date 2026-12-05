@@ -1,0 +1,20 @@
+[Unit]
+Description=Collecte des mesures TP2
+OnFailure=tp2-echec@%n.service
+
+[Service]
+Type=oneshot
+User=tp2-monitor
+Group=tp2-monitor
+Environment=TP2_SEUILS_FILE=/etc/tp2-supervision/seuils.conf
+ExecStart=/bin/bash /usr/local/lib/tp2-supervision/collecter.sh /var/lib/tp2-monitor
+StateDirectory=tp2-monitor
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=90s
+StandardOutput=journal
+StandardError=journal

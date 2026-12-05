@@ -1,0 +1,19 @@
+# Données d'exécution et sauvegardes locales
+**/etat-reel/
+**/states/
+**/pending/
+**/archive/
+**/.transaction/
+**/.prepare.*/
+**/.committed.*/
+**/*.lock
+**/*.event
+**/*.avant-seuils
+supervision/tests/*/
+supervision/tests/etats-*-reboot.txt
+*.qcow2
+*.iso
+*.tar.gz
+*.pem
+id_ed25519*
+.DS_Store

@@ -1,0 +1,10 @@
+[Unit]
+Description=Socket locale de reception des evenements TP2
+
+[Socket]
+ListenStream=127.0.0.1:9080
+Accept=yes
+MaxConnections=16
+
+[Install]
+WantedBy=sockets.target

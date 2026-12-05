@@ -1,0 +1,8 @@
+[Unit]
+Description=Signalement local de l'echec de %i
+
+[Service]
+Type=oneshot
+User=tp2-monitor
+ExecStart=/usr/bin/logger -t tp2-echec -- event=service_failure unit=%i
+NoNewPrivileges=yes

@@ -1,0 +1,19 @@
+[Unit]
+Description=Reception d'un evenement TP2
+
+[Service]
+Type=exec
+User=tp2-recepteur
+Group=tp2-recepteur
+ExecStart=/bin/bash /usr/local/lib/tp2-supervision/recevoir.sh /var/lib/tp2-recepteur
+StandardInput=socket
+StandardOutput=inherit
+StandardError=journal
+StateDirectory=tp2-recepteur
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RuntimeMaxSec=30s
